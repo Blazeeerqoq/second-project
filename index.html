@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111521">
+  <title>Армрестлеры — сила и дисциплина</title>
+
+  <style>
+    :root {
+      --bg: #10131c;
+      --panel: #1b2030;
+      --panel2: #252c40;
+      --text: #f5f4ef;
+      --muted: #aeb5c6;
+      --gold: #ffd166;
+      --red: #ed5252;
+      --green: #58d68d;
+      --blue: #69a9ff;
+      --border: #394158;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 0%, #59301d 0, transparent 43%),
+        linear-gradient(160deg, #10131c, #171c2a 60%, #10131c);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+
+    /* Праздничный фон */
+    #snow {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .gift-field {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .gift {
+      position: absolute;
+      left: -80px;
+      font-size: clamp(25px, 4vw, 48px);
+      filter: drop-shadow(0 4px 9px #0008);
+      animation: giftFlight linear infinite;
+      will-change: transform;
+    }
+
+    .gift:nth-child(1) { top: 10%; animation-duration: 24s; }
+    .gift:nth-child(2) { top: 29%; animation-duration: 30s; animation-delay: -12s; font-size: 32px; }
+    .gift:nth-child(3) { top: 49%; animation-duration: 27s; animation-delay: -19s; }
+    .gift:nth-child(4) { top: 69%; animation-duration: 32s; animation-delay: -8s; font-size: 35px; }
+    .gift:nth-child(5) { top: 86%; animation-duration: 25s; animation-delay: -15s; }
+    .gift:nth-child(6) { top: 39%; animation-duration: 35s; animation-delay: -27s; font-size: 28px; }
+
+    @keyframes giftFlight {
+      from { transform: translateX(-10vw) rotate(-15deg); }
+      50% { transform: translateX(55vw) translateY(-22px) rotate(14deg); }
+      to { transform: translateX(115vw) translateY(10px) rotate(25deg); }
+    }
+
+    .garland {
+      position: relative;
+      z-index: 2;
+      height: 47px;
+      margin: 0 12px;
+      border-top: 3px solid #39442e;
+      border-radius: 0 0 50% 50%;
+    }
+
+    .bulbs {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 13px;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 17px;
+      border-radius: 50% 50% 45% 45%;
+      background: var(--bulb);
+      box-shadow: 0 0 14px var(--bulb);
+      animation: blink .9s steps(2, end) infinite;
+    }
+
+    .bulb:nth-child(2n) { animation-delay: .25s; }
+    .bulb:nth-child(3n) { animation-delay: .5s; }
+    .bulb:nth-child(4n) { animation-delay: .7s; }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; filter: brightness(1.5); }
+      50% { opacity: .28; filter: brightness(.7); }
+    }
+
+    .hero, .app, .bottom-garland {
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 21px 20px 28px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 4px 0;
+      color: var(--gold);
+      font-size: clamp(2.1rem, 7vw, 4.3rem);
+      line-height: 1.05;
+      text-shadow: 0 3px 20px #ff9a3c77;
+    }
+
+    .hero p { color: var(--muted); margin: 10px 0; }
+
+    .arm-art {
+      display: grid;
+      place-items: center;
+      max-width: 760px;
+      min-height: 145px;
+      margin: 20px auto 14px;
+      padding: 22px;
+      border: 1px solid #ffffff24;
+      border-radius: 23px;
+      background:
+        radial-gradient(circle at 50% 100%, #9d3e25b8, transparent 43%),
+        linear-gradient(120deg, #241b28, #46261f 48%, #211c2a);
+      box-shadow: 0 14px 45px #0007;
+      font-size: clamp(1.3rem, 4vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+   .arm-art span { color: var(--gold); }
+
+    .app {
+      width: min(1100px, calc(100% - 28px));
+      margin: 0 auto 40px;
+    }
+
+    .panel {
+      margin: 16px 0;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #1b2030f2;
+      box-shadow: 0 12px 30px #0004;
+      backdrop-filter: blur(5px);
+    }
+
+    .panel h2 { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+    .notice { font-size: .9rem; line-height: 1.55; }
+
+    .auth {
+      max-width: 440px;
+      margin: 20px auto;
+    }
+
+    .auth input, .field {
+      width: 100%;
+      margin: 7px 0;
+      padding: 12px 13px;
+      color: var(--text);
+      background: #111521;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .row, .nav, .actions, .calendar-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav { margin-top: 14px; }
+
+    button {
+      padding: 10px 14px;
+      border: 1px solid #ffffff24;
+      border-radius: 10px;
+      background: var(--panel2);
+      cursor: pointer;
+      transition: transform .12s, filter .12s;
+    }
+
+    button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.12); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+
+    .primary { background: #a84231; border-color: #df7050; }
+    .gold-button { color: #251a09; background: var(--gold); border-color: #ffe29b; font-weight: 800; }
+    .danger { background: #512b35; }
+    .hidden { display: none !important; }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .xp { color: var(--gold); font-size: 1.15rem; font-weight: 850; }
+
+    .training-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .training-action {
+      min-height: 100px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .training-action small {
+      display: block;
+      margin-top: 6px;
+      color: #ffffffc7;
+      font-weight: 500;
+    }
+
+    .calendar-head {
+      justify-content: space-between;
+      margin: 12px 0;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .weekday {
+      padding: 6px 0;
+      color: var(--muted);
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    .day {
+      min-width: 0;
+      min-height: 70px;
+      padding: 7px;
+      overflow: hidden;
+      text-align: left;
+      background: #121725;
+      border: 1px solid #30384e;
+      border-radius: 9px;
+    }
+
+    .day.outside { opacity: .38; }
+    .day.today { border-color: var(--gold); }
+    .day.chosen { outline: 2px solid var(--blue); }
+    .day-number { font-size: .9rem; }
+    .day-label {
+      display: block;
+      margin-top: 5px;
+      color: #d9e4ff;
+      font-size: .69rem;
+      line-height: 1.15;
+    }
+
+    .med-taken { background: #164635; border-color: #3ea879; }
+    .med-missed { background: #55282e; border-color: #ba5962; }
+    .med-empty { background: #252b39; }
+
+    .leaderboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .rank {
+      padding: 16px;
+      border: 1px solid #ffffff20;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #32344a, #202536);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .rank:first-child { color: var(--gold); }
+    .status-buttons button { min-width: 130px; }
+
+    @media (max-width: 600px) {
+      .panel { padding: 15px; }
+      .training-buttons, .leaderboard { grid-template-columns: 1fr; }
+      .training-action { min-height: 76px; }
+      .day { min-height: 56px; padding: 5px; }
+      .day-label { font-size: .58rem; }
+      .status-buttons button { flex: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <div class="gift-field" aria-hidden="true">
+    <span class="gift">🎁</span>
+    <span class="gift">🎄</span>
+    <span class="gift">🎁</span>
+    <span class="gift">🧦</span>
+    <span class="gift">🎁</span>
+    <span class="gift">⭐️</span>
+  </div>
+
+  <div class="garland" aria-hidden="true"><div class="bulbs" id="bulbsTop"></div></div>
+
+  <header class="hero">
+    <h1>Армрестлеры</h1>
+    <p>Сила, дисциплина и новогоднее настроение 🎄</p>
+    <div class="arm-art">💪 &nbsp; <span>СИЛА В КАЖДОЙ ТРЕНИРОВКЕ</span> &nbsp; 🎅</div>
+    <button id="windButton" type="button" aria-pressed="false">🔊 Включить звук ветра</button>
+  </header>
+
+  <main class="app">
+    <section id="authPanel" class="panel auth">
+      <h2 id="authTitle">Регистрация</h2>
+      <p class="muted">Создай профиль, чтобы сохранять опыт и отметки в этом браузере.</p>
+      <form id="authForm">
+        <input id="username" autocomplete="username" placeholder="Имя пользователя" required maxlength="24">
+        <input id="password" type="password" autocomplete="new-password"
+               placeholder="Пароль (не менее 6 символов)" required minlength="6">
+        <button class="primary" id="authSubmit" type="submit">Зарегистрироваться</button>
+      </form>
+      <p id="authMessage" class="muted" role="status"></p>
+      <button id="toggleAuth" type="button">Уже есть профиль? Войти</button>
+      <p class="notice muted">Это демо-профиль, он хранится только в текущем браузере. Не используй важный пароль.</p>
+    </section>
+
+    <div id="site" class="hidden">
+      <section class="panel">
+        <div class="topline">
+          <div>
+            <strong>Привет, <span id="userName"></span>!</strong>
+            <div class="xp">Опыт: <span id="xpValue">0</span> XP</div>
+          </div>
+          <button id="logout" type="button">Выйти</button>
+        </div>
+        <nav class="nav" aria-label="Разделы сайта">
+          <button class="primary" data-target="trainingSection">Тренировки</button>
+          <button data-target="medicineSection">Лечение биполярки</button>
+          <button data-target="leaderSection">Армрестлеры</button>
+        </nav>
+      </section>
+
+      <section id="trainingSection" class="panel">
+        <h2>Тренировки</h2>
+        <p class="muted">Нажми кнопку, чтобы получить 10 XP. Каждая кнопка доступна раз в 24 часа.</p>
+
+        <div class="training-buttons">
+          <button class="training-action primary" data-action="низ" type="button">
+            ⬇️ Низ <small>Отметить тренировку ног · +10 XP</small>
+          </button>
+          <button class="training-action primary" data-action="верх" type="button">
+            ⬆️ Верх <small>Отметить спину и руки · +10 XP</small>
+          </button>
+          <button class="training-action gold-button" data-action="арм" type="button">
+            💪 Арм <small>Отметить армрестлинг · +10 XP</small>
+          </button>
+        </div>
+        <p id="cooldownInfo" class="muted notice" aria-live="polite"></p>
+
+        <hr style="border-color:var(--border); margin:22px 0">
+        <h2>Календарь тренировок</h2>
+        <p class="muted">Выбери тип занятия и нажми на дату. Повторное нажатие уберёт отметку.</p>
+        <select id="workoutType" class="field" style="max-width:260px">
+          <option value="Спина">Спина</option>
+          <option value="Руки">Руки</option>
+          <option value="Ноги">Ноги</option>
+          <option value="Арм">Арм</option>
+        </select>
+        <div class="calendar-head">
+          <button class="month-prev" data-calendar="workout" type="button">←</button>
+          <strong id="workoutMonth"></strong>
+          <button class="month-next" data-calendar="workout" type="button">→</button>
+        </div>
+        <div id="workoutCalendar" class="calendar"></div>
+      </section>
+
+      <section id="medicineSection" class="panel">
+        <h2>Календарь приёма лекарств</h2>
+       <p class="muted">Выбери дату и отметь, как прошёл день. Отметку можно изменить в любой момент.</p>
+        <div class="calendar-head">
+          <button class="month-prev" data-calendar="medicine" type="button">←</button>
+          <strong id="medicineMonth"></strong>
+          <button class="month-next" data-calendar="medicine" type="button">→</button>
+        </div>
+        <div id="medicineCalendar" class="calendar"></div>
+
+        <div class="panel" style="margin-bottom:0;background:#141927">
+          <strong>Выбранная дата: <span id="selectedDate"></span></strong>
+          <p id="selectedStatus" class="muted"></p>
+          <div class="actions status-buttons">
+            <button data-med-status="taken" type="button">✅ Принял(а)</button>
+            <button data-med-status="missed" class="danger" type="button">❌ Пропустил(а)</button>
+            <button data-med-status="empty" type="button">Убрать отметку</button>
+          </div>
+        </div>
+        <p class="notice muted">
+          Это личный календарь для записей, а не медицинская рекомендация.
+          Не меняй приём или дозировку лекарств без консультации врача.
+        </p>
+      </section>
+
+      <section id="leaderSection" class="panel">
+        <h2>Армрестлеры — топ</h2>
+        <div class="leaderboard">
+          <div class="rank">🏆 Топ 1<br>Тимур</div>
+          <div class="rank">🥈 Топ 2<br>Ваня</div>
+          <div class="rank">🥉 Топ 3<br>Никита</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="garland bottom-garland" aria-hidden="true">
+    <div class="bulbs" id="bulbsBottom"></div>
+  </div>
+
+  <script>
+    // Мигающие лампочки гирлянды
+    const bulbColors = ["#ff5353", "#ffd166", "#61d095", "#68a9ff", "#ff78c5"];
+    for (const id of ["bulbsTop", "bulbsBottom"]) {
+      const container = document.getElementById(id);
+      for (let i = 0; i < 20; i++) {
+        const bulb = document.createElement("span");
+        bulb.className = "bulb";
+        bulb.style.setProperty("--bulb", bulbColors[i % bulbColors.length]);
+        container.appendChild(bulb);
+      }
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const USERS_KEY = "arm_site_users_v1";
+    const SESSION_KEY = "arm_site_session_v1";
+
+    let registerMode = true;
+    let userKey = "";
+    let workoutMonth = new Date();
+    let medicineMonth = new Date();
+    let selectedMedicineDate = dateKey(new Date());
+
+    function dateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function localDate(key) {
+      const [year, month, day] = key.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function storageKey(name) {
+      return `${userKey}_${name}`;
+    }
+
+    function readData(name, fallback) {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey(name))) ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeData(name, value) {
+      localStorage.setItem(storageKey(name), JSON.stringify(value));
+    }
+
+    async function passwordHash(password) {
+      if (!window.crypto?.subtle) {
+        throw new Error("Для демо-регистрации открой сайт через localhost или HTTPS.");
+      }
+      const bytes = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return [...new Uint8Array(digest)]
+        .map(value => value.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function showAuthMessage(message) {
+      $("authMessage").textContent = message;
+    }
+
+    $("toggleAuth").addEventListener("click", () => {
+      registerMode = !registerMode;
+      $("authTitle").textContent = registerMode ? "Регистрация" : "Вход";
+      $("authSubmit").textContent = registerMode ? "Зарегистрироваться" : "Войти";
+      $("toggleAuth").textContent = registerMode
+        ? "Уже есть профиль? Войти"
+        : "Нет профиля? Зарегистрироваться";
+      $("password").autocomplete = registerMode ? "new-password" : "current-password";
+      showAuthMessage("");
+    });
+
+    $("authForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = $("username").value.trim();
+      const normalized = name.toLowerCase();
+      const password = $("password").value;
+
+      if (!name || password.length < 6) return;
+
+      try {
+        const users = JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+        const hash = await passwordHash(password);
+
+        if (registerMode) {
+          if (users[normalized]) {
+            showAuthMessage("Такое имя уже зарегистрировано в этом браузере.");
+            return;
+          }
+          users[normalized] = { name, hash };
+          localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        } else if (!users[normalized] || users[normalized].hash !== hash) {
+          showAuthMessage("Проверь имя пользователя и пароль.");
+          return;
+        }
+
+        localStorage.setItem(SESSION_KEY, normalized);
+        $("password").value = "";
+        enterSite(normalized, users[normalized].name);
+      } catch (error) {
+        showAuthMessage(error.message || "Не удалось выполнить вход.");
+      }
+    });
+
+    function enterSite(normalized, displayName) {
+      userKey = `arm_${normalized}`;
+      $("userName").textContent = displayName;
+      $("authPanel").classList.add("hidden");
+      $("site").classList.remove("hidden");
+      renderAll();
+    }
+
+    $("logout").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      $("site").classList.add("hidden");
+      $("authPanel").classList.remove("hidden");
+    });
+
+    document.querySelectorAll("[data-target]").forEach(button => {
+      button.addEventListener("click", () => {
+        $(button.dataset.target).scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    function renderXP() {
+      $("xpValue").textContent = readData("xp", 0);
+    }
+
+    function renderCooldowns() {
+      const cooldowns = readData("cooldowns", {});
+      const now = Date.now();
+      const day = 24 * 60 * 60 * 1000;
+      const lines = [];
+
+      document.querySelectorAll("[data-action]").forEach(button => {
+        const action = button.dataset.action;
+        const remaining = Math.max(0, day - (now - (cooldowns[action] || 0)));
+        button.disabled = remaining > 0;
+
+        if (remaining > 0) {
+          const hours = Math.floor(remaining / 3600000);
+          const minutes = Math.floor((remaining % 3600000) / 60000);
+          lines.push(`${action}: снова через ${hours} ч ${minutes} мин`);
+        }
+      });
+
+      $("cooldownInfo").textContent = lines.length
+        ? "Кулдаун — 24 часа. " + lines.join(" · ")
+        : "Все кнопки тренировок доступны!";
+    }
+
+    document.querySelectorAll("[data-action]").forEach(button => {
+      button.addEventListener("click", () => {
+        const action = button.dataset.action;
+        const cooldowns = readData("cooldowns", {});
+        const now = Date.now();
+
+        if (cooldowns[action] && now - cooldowns[action] < 86400000) return;
+
+        cooldowns[action] = now;
+        writeData("cooldowns", cooldowns);
+        writeData("xp", readData("xp", 0) + 10);
+
+        const workouts = readData("workouts", {});
+        const today = dateKey(new Date());
+        workouts[today] ??= [];
+
+        const categories = action === "низ"
+          ? ["Ноги"]
+          : action === "верх"
+            ? ["Спина", "Руки"]
+            : ["Арм"];
+
+        for (const category of categories) {
+          if (!workouts[today].includes(category)) workouts[today].push(category);
+        }
+
+        writeData("workouts", workouts);
+        renderAll();
+      });
+    });
+
+    function monthTitle(date) {
+      return new Intl.DateTimeFormat("ru-RU", {
+        month: "long",
+        year: "numeric"
+      }).format(date);
+    }
+
+    function drawCalendar(container, monthDate, kind) {
+      const year = monthDate.getFullYear();
+      const month = monthDate.getMonth();
+     const firstDay = new Date(year, month, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const start = new Date(year, month, 1 - startOffset);
+      const today = dateKey(new Date());
+      const weekdays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+
+      container.replaceChildren();
+
+      for (const weekday of weekdays) {
+        const label = document.createElement("div");
+        label.className = "weekday";
+        label.textContent = weekday;
+        container.appendChild(label);
+      }
+
+      const workouts = readData("workouts", {});
+      const medicines = readData("medicines", {});
+
+      for (let i = 0; i < 42; i++) {
+        const date = new Date(start);
+        date.setDate(start.getDate() + i);
+        const key = dateKey(date);
+        const cell = document.createElement("button");
+
+        cell.type = "button";
+        cell.className = "day";
+
+        if (date.getMonth() !== month) cell.classList.add("outside");
+        if (key === today) cell.classList.add("today");
+
+        const number = document.createElement("span");
+        number.className = "day-number";
+        number.textContent = date.getDate();
+        cell.appendChild(number);
+
+        if (kind === "workout") {
+          const labels = workouts[key] || [];
+          if (labels.length) {
+            const tag = document.createElement("span");
+            tag.className = "day-label";
+            tag.textContent = labels.join(", ");
+            cell.appendChild(tag);
+          }
+        } else {
+          const status = medicines[key] || "";
+          cell.classList.add(status === "taken" ? "med-taken" : status === "missed" ? "med-missed" : "med-empty");
+          if (key === selectedMedicineDate) cell.classList.add("chosen");
+
+          if (status) {
+            const tag = document.createElement("span");
+            tag.className = "day-label";
+            tag.textContent = status === "taken" ? "Принял(а)" : "Пропустил(а)";
+            cell.appendChild(tag);
+          }
+        }
+
+        cell.addEventListener("click", () => {
+          if (kind === "workout") {
+            const selected = $("workoutType").value;
+            const data = readData("workouts", {});
+            data[key] ??= [];
+
+            data[key] = data[key].includes(selected)
+              ? data[key].filter(item => item !== selected)
+              : [...data[key], selected];
+
+            if (!data[key].length) delete data[key];
+            writeData("workouts", data);
+            renderWorkoutCalendar();
+          } else {
+            selectedMedicineDate = key;
+            renderMedicineCalendar();
+          }
+        });
+
+        container.appendChild(cell);
+      }
+    }
+
+    function renderWorkoutCalendar() {
+      $("workoutMonth").textContent = monthTitle(workoutMonth);
+      drawCalendar($("workoutCalendar"), workoutMonth, "workout");
+    }
+
+    function renderMedicineCalendar() {
+      $("medicineMonth").textContent = monthTitle(medicineMonth);
+      drawCalendar($("medicineCalendar"), medicineMonth, "medicine");
+
+      $("selectedDate").textContent = new Intl.DateTimeFormat("ru-RU", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(localDate(selectedMedicineDate));
+
+      const status = readData("medicines", {})[selectedMedicineDate];
+      $("selectedStatus").textContent = status === "taken"
+        ? "Отметка: лекарства приняты."
+        : status === "missed"
+          ? "Отметка: приём пропущен."
+          : "На эту дату пока нет отметки.";
+    }
+
+    document.querySelectorAll(".month-prev, .month-next").forEach(button => {
+      button.addEventListener("click", () => {
+        const direction = button.classList.contains("month-prev") ? -1 : 1;
+        const isWorkout = button.dataset.calendar === "workout";
+        const month = isWorkout ? workoutMonth : medicineMonth;
+
+        month.setMonth(month.getMonth() + direction);
+
+        if (isWorkout) renderWorkoutCalendar();
+        else renderMedicineCalendar();
+      });
+    });
+    document.querySelectorAll("[data-med-status]").forEach(button => {
+      button.addEventListener("click", () => {
+        const medicines = readData("medicines", {});
+        const status = button.dataset.medStatus;
+
+        if (status === "empty") delete medicines[selectedMedicineDate];
+        else medicines[selectedMedicineDate] = status;
+
+        writeData("medicines", medicines);
+        renderMedicineCalendar();
+      });
+    });
+
+    function renderAll() {
+      renderXP();
+      renderCooldowns();
+      renderWorkoutCalendar();
+      renderMedicineCalendar();
+    }
+
+    // Снег на весь экран
+    const snowCanvas = $("snow");
+    const snowContext = snowCanvas.getContext("2d");
+    let snowflakes = [];
+
+    function resizeSnow() {
+      const ratio = window.devicePixelRatio || 1;
+      snowCanvas.width = Math.floor(window.innerWidth * ratio);
+      snowCanvas.height = Math.floor(window.innerHeight * ratio);
+      snowContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const count = Math.min(150, Math.floor(window.innerWidth / 9));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        radius: Math.random() * 2.5 + 0.7,
+        speed: Math.random() * 1.1 + 0.35,
+        drift: Math.random() * 0.8 - 0.4
+      }));
+    }
+
+    function drawSnow() {
+      snowContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      snowContext.fillStyle = "rgba(255, 255, 255, 0.8)";
+
+      for (const flake of snowflakes) {
+        snowContext.beginPath();
+        snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        snowContext.fill();
+
+        flake.y += flake.speed;
+        flake.x += flake.drift;
+
+        if (flake.y > window.innerHeight + 5) {
+          flake.y = -5;
+          flake.x = Math.random() * window.innerWidth;
+        }
+        if (flake.x < -5) flake.x = window.innerWidth + 5;
+        if (flake.x > window.innerWidth + 5) flake.x = -5;
+      }
+
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+    drawSnow();
+
+    // Звук ветра запускается только после нажатия на кнопку
+    let windAudio = null;
+
+    $("windButton").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+
+      if (!windAudio) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) {
+          button.textContent = "Звук не поддерживается браузером";
+          return;
+        }
+
+        const context = new AudioContextClass();
+        const buffer = context.createBuffer(1, context.sampleRate * 3, context.sampleRate);
+        const samples = buffer.getChannelData(0);
+
+        for (let i = 0; i < samples.length; i++) {
+          samples[i] = (Math.random() * 2 - 1) * 0.35;
+        }
+
+        const noise = context.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+
+        const filter = context.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 420;
+
+        const volume = context.createGain();
+        volume.gain.value = 0;
+
+        noise.connect(filter);
+        filter.connect(volume);
+        volume.connect(context.destination);
+        noise.start();
+
+        windAudio = { context, volume };
+      }
+
+      if (windAudio.context.state === "suspended") {
+        await windAudio.context.resume();
+      }
+
+      const isPlaying = button.getAttribute("aria-pressed") === "true";
+
+      if (isPlaying) {
+        windAudio.volume.gain.setTargetAtTime(0, windAudio.context.currentTime, 0.2);
+        button.textContent = "🔊 Включить звук ветра";
+        button.setAttribute("aria-pressed", "false");
+      } else {
+        windAudio.volume.gain.setTargetAtTime(0.045, windAudio.context.currentTime, 0.2);
+        button.textContent = "🔇 Выключить звук ветра";
+        button.setAttribute("aria-pressed", "true");
+      }
+    });
+
+    // Восстановление демо-сессии
+    const savedUser = localStorage.getItem(SESSION_KEY);
+    if (savedUser) {
+      try {
+        const users = JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+        if (users[savedUser]) enterSite(savedUser, users[savedUser].name);
+      } catch {}
+    }
+
+    setInterval(() => {
+      if (userKey) renderCooldowns();
+    }, 30000);
+  </script>
+</body>
+</html>
